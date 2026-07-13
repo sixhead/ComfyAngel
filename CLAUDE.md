@@ -214,18 +214,16 @@ def process(self, required_input, optional_input=None):
 
 ## Skills & Agents
 
-### Primary Skill: `/comfyui-node-designer`
+### Primary Skill: `/comfy-node-craft`
 
-**ใช้ skill นี้สำหรับงาน ComfyUI node ทุกอย่าง** — ทั้งออกแบบและ implement
+**ใช้ skill นี้สำหรับงาน ComfyUI node ทุกอย่าง** — V3-first, UX, perf, publishing, ทั้งออกแบบและ implement (superseded the retired comfyui-node-designer/-spec/pytorch-tensors/image-processing/text-rendering/advanced-comfyui, 2026-07-13)
 
-**Domain Skills (auto-loaded):**
-| Task | Skill |
+| Task | Reference |
 |------|-------|
-| Node API, data types, patterns | `comfyui-node-spec` |
-| Tensor shapes, memory | `pytorch-tensors` |
-| PIL, resize, blend | `image-processing` |
-| Font, text layout | `text-rendering` |
-| Latent, video, execution | `advanced-comfyui` |
+| Node API, data types, execution/caching | `references/core-internals.md` |
+| VRAM/speed optimization | `references/performance.md` |
+| Node UX, JS widgets, frontend | `references/ux-frontend.md` |
+| Scaffolding, CI, registry publish | `references/publishing-ecosystem.md` |
 
 ---
 

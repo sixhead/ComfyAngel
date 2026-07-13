@@ -10,11 +10,7 @@ tools:
   - Grep
   - Glob
 skills:
-  - comfyui-node-spec
-  - pytorch-tensors
-  - image-processing
-  - text-rendering
-  - advanced-comfyui
+  - comfy-node-craft
 ---
 
 # ComfyUI Node Builder Agent
@@ -54,17 +50,16 @@ Key files:
 └── docs/design/     # Design specs & TODO
 ```
 
-## Domain Skills (Auto-Loaded)
+## Domain Skill (Auto-Loaded): `comfy-node-craft`
 
-All implementation details are in these skills — reference them as needed:
+All implementation details are in its references — read the one matching the task:
 
-| Task involves | Skill | Key content |
-|---------------|-------|-------------|
-| Node structure, API, registration | `comfyui-node-spec` | V1/V3 API, data types, gotchas, patterns |
-| Tensor operations, memory | `pytorch-tensors` | BHWC/BCHW, comfy.utils, model_management |
-| PIL, resize, crop, blend | `image-processing` | Conversions, color spaces, filters |
-| Font, text layout | `text-rendering` | Font loading, measurement, Unicode |
-| Latent, video, audio, 3D | `advanced-comfyui` | Execution system, caching, metadata |
+| Task involves | Reference |
+|---------------|-----------|
+| Node API (V3-first), data types, execution/caching, memory | `references/core-internals.md` |
+| VRAM/speed optimization, async, tiling, quantization | `references/performance.md` |
+| Node UX, JS widgets, frontend integration | `references/ux-frontend.md` |
+| Scaffolding, CI, registry publish, agent-discoverability | `references/publishing-ecosystem.md` |
 
 ## Quality Checklist
 
