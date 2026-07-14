@@ -14,6 +14,8 @@ purpose: |
 **ComfyAngel** — Custom nodes สำหรับ ComfyUI ที่เน้น:
 1. **Parameter Overlay** — วาด workflow params บนรูป (ไม่มีใครทำ!)
 2. **Visual Widgets** — UI ที่ใช้ง่ายกว่า nodes ปกติ
+3. **Loop Nodes** — true loop (ไม่ต้องพึ่ง Auto Queue) วน process ทีละ item แล้วเก็บผลลัพธ์
+4. **Loader/Batch Nodes** — โหลดรูปทั้งโฟลเดอร์แบบมี validation + history, แยก image batch
 
 **Tech Stack:** Python + PyTorch + Pillow + ComfyUI API (V1 + V3)
 
@@ -29,8 +31,13 @@ purpose: |
 | `Parameter Overlay` | วาด metadata บนรูป (ไม่ใช่แค่ embed ใน file) |
 | `Custom Text Overlay` | วาด text บนรูป |
 | `Smart Crop` | มี visual crop selector widget |
-| `Smart Position` | มี visual position picker widget |
-| `Solid Color` | มี visual color picker widget |
+| `Smart Composite` | visual position picker สำหรับวาง watermark/overlay |
+| `Solid Color` / `Color Picker` | มี visual color picker widget |
+| `Loop Start` / `Loop End` (Simple + Advanced) | true loop วน process ทีละ item ไม่ต้องพึ่ง Auto Queue |
+| `Load Images Batch from Folder` / `Split Image Batch` | โหลดทั้งโฟลเดอร์แบบมี validation + history |
+| `Text Permutation` | gen prompt combinations จาก `{cat,dog} on {chair,sofa}` syntax |
+| `JSON Extract` | ดึงค่าจาก JSON ด้วย field path พร้อม visual browser |
+| `Resolution Picker` / `Image Info` / `Image Bridge` / `Workflow Metadata` / `Text Combine` | visual widget nodes เสริมเวิร์กโฟลว์ |
 
 ---
 
@@ -41,24 +48,37 @@ purpose: |
 ```
 ComfyAngel/
 ├── __init__.py              # Node registration (V1 + V3 dual support)
+├── api_routes.py            # Flask/API routes (folder browse, etc.)
 ├── pyproject.toml           # Registry metadata
 ├── requirements.txt
 ├── nodes/
 │   ├── __init__.py
 │   ├── overlay_nodes.py     # Parameter Overlay (main feature!)
-│   ├── widget_nodes.py      # Visual widget nodes
-│   └── util_nodes.py        # Utilities
+│   ├── widget_nodes.py      # Visual widget nodes (Crop/Composite/Color/Text/JSON...)
+│   ├── loader_nodes.py      # Load Images Batch from Folder, Split Image Batch
+│   └── loop_nodes.py        # True-loop nodes (Simple + Advanced Start/End)
 ├── utils/
 │   ├── __init__.py
 │   ├── tensor_ops.py        # BHWC handling, squeeze fix
 │   ├── metadata_parser.py   # Parse PNG metadata (A1111, ComfyUI format)
-│   └── text_renderer.py     # System font text rendering
+│   ├── text_renderer.py     # System font text rendering
+│   ├── color_utils.py       # Color conversion/eyedropper helpers
+│   └── loop_utils.py        # Loop-state helpers
 ├── js/                      # Frontend widgets
 │   ├── crop_widget.js
-│   ├── position_widget.js
-│   └── color_widget.js
+│   ├── composite_widget.js
+│   ├── color_widget.js
+│   ├── color_utils.js
+│   ├── folder_widget.js
+│   ├── json_extract_widget.js
+│   ├── resolution_widget.js
+│   └── text_preview_widget.js
 ├── docs/
 │   └── PRD.md
+├── examples/                # Example workflows
+├── assets/                  # README screenshots
+├── README.md                # Registry-facing feature docs (A-Z node index)
+├── AGENTS.md                # Codex bridge pointer
 └── research/                # Research findings
 ```
 
@@ -144,9 +164,10 @@ metadata["prompt"] = '{"3": {"class_type": "KSampler", "inputs": {...}}}'
 | 2 | **Parameter Overlay** (metadata parser, text render) | ✅ |
 | 3 | Visual Widgets - Crop & Color | ✅ |
 | 4 | Visual Widgets - Position | ✅ |
-| 5 | Polish & Registry Publish | ⬜ |
+| 5 | Loop Nodes + Loader/Batch Nodes | ✅ |
+| 6 | Polish & Registry Publish | ✅ (v0.7.0 live on ComfyUI Registry, CI publish via `.github/workflows/publish.yml`) |
 
-**Total: ~8 nodes** (focused, high quality)
+**Total: 28 registered nodes** across `nodes/overlay_nodes.py` (4), `nodes/widget_nodes.py` (11), `nodes/loader_nodes.py` (2), `nodes/loop_nodes.py` (11 — incl. internal loop-control nodes)
 
 ---
 
