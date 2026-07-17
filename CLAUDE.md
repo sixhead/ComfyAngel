@@ -5,6 +5,8 @@ purpose: |
 
 # CLAUDE.md — ComfyAngel
 
+> **Maintainer runbook** (Fable-authored hand-off, read-on-demand — re-verify facts before relying): `D:/FableLegacy/skills/comfyangel-carryforward/SKILL.md` (node_id ABI, D:-vs-F: deploy split-brain) · full library index → `D:/FableLegacy/reviews/2026-07-17-phase1-review.md`
+
 > **Docs:** ดู `docs/PRD.md` สำหรับ full specifications
 
 ---
