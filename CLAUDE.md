@@ -253,3 +253,5 @@ def process(self, required_input, optional_input=None):
 ## Lessons Learned (Project Level)
 
 *(เพิ่มบทเรียนเฉพาะ project นี้ที่นี่)*
+
+> Absorbed FableLegacy runbooks (2026-07-31) live in `.claude/skills/` — any skill whose banner says ⚠️ PARTIAL needs its flagged sections re-verified before use (audit: D:/claude-master/research/2026-07-31-fablelegacy-absorption/).
