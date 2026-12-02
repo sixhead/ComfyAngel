@@ -25,7 +25,7 @@ rituals that cost real debugging time in Jan 2026.
 |---|---|
 | General ComfyUI node API (V1/V3), execution/caching, perf, JS-widget how-to, registry ecosystem | claude-master skill `comfy-node-craft` (SKILL.md + `references/{core-internals,performance,ux-frontend,publishing-ecosystem}.md`) — the repo's own CLAUDE.md § Skills routes there too |
 | Running/submitting gen workflows, starting the local server, Comfy Cloud | claude-master skill `exec-comfy` |
-| Node inventory, tensor-discipline gotcha table, publish command sequence | `D:/ComfyAngel/CLAUDE.md` (canonical; this skill adds only what it omits) |
+| Node inventory, tensor-discipline gotcha table, publish command sequence | `D:/ComfyAngel/AGENTS.md` (canonical; this skill adds only what it omits) |
 | An image/video gen request | `/visual-assist` router |
 | The full modernize assessment | `D:/claude-master/research/comfy-node-craft-2026-07/08-comfyangel-assessment.md` (§4 = first-milestone cutline) |
 
@@ -95,7 +95,7 @@ v0.7.0 today — but nothing keeps it that way.
 
 ## 4. Publish runbook (delta over repo CLAUDE.md § Publishing)
 
-Canonical sequence lives in `D:/ComfyAngel/CLAUDE.md` (bump `pyproject.toml` version →
+Canonical sequence lives in `D:/ComfyAngel/AGENTS.md` (bump `pyproject.toml` version →
 commit → `git tag <same version>` → `git push origin main --tags`). Verified deltas:
 
 - CI = `.github/workflows/publish.yml` → `Comfy-Org/publish-node-action@main`, fires on

@@ -3,7 +3,7 @@ purpose: |
   Let me build the custom image-generation pieces my AI-art needs so I can create images off-the-shelf tools can't — sharpening a creative craft I'm proud of and can show others.
 ---
 
-# CLAUDE.md — ComfyAngel
+# AGENTS.md — ComfyAngel
 
 > **Docs:** `docs/PRD.md` (full spec) · `docs/architecture.md` (structure tree, node anatomy, data types, parameter-overlay design, testing, common patterns) · `docs/design/` · `docs/folder-validation.md`
 
